@@ -345,6 +345,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 host.appendChild(renderer.domElement);
 let HD = true;
+const PH = document.documentElement.classList.contains('ph'); // phone: lighter rendering
 const pmrem = new THREE.PMREMGenerator(renderer);
 const composer = new EffectComposer(renderer);
 const renderPass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
@@ -352,7 +353,7 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .6, .5, .85);
 composer.addPass(renderPass); composer.addPass(bloom); composer.addPass(new OutputPass());
 function resize() {
   const w = innerWidth, h = innerHeight;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, HD ? 2 : 1));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, HD ? (PH ? 1.5 : 2) : 1));
   renderer.setSize(w, h); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h);
   PROJ.value = h * renderer.getPixelRatio() * 1.1;
   for (const k in SC) if (SC[k]) { const S = SC[k], cam = S.camera; cam.aspect = w / h; if (S.shift || S.shiftY) cam.setViewOffset(w, h, -(S.shift || 0) * w, -(S.shiftY || 0) * h, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); }
@@ -557,6 +558,7 @@ function buildMap() {
   const roadLen = rail.getLength(), parkU = i => i === 0 ? 3.6 / roadLen : stopU[i] - 3.6 / roadLen, TRAIN_END = 1 - 3.4 / track.getLength();
   setTrain(0); setU(parkU(0));
   const overview = { pos: new THREE.Vector3(0, 200, 222), tgt: new THREE.Vector3(0, -4, 2) };
+  if (PH) overview.pos.multiplyScalar(1.12);
   let follow = null, flight = null, camGoal = null;
   const api = {
     scene, camera, controls, bloom: [.55, .5, .88], exposure: 1.05,
@@ -1401,16 +1403,22 @@ function buildTorch() {
 const builders = { map: buildMap, cover: buildCover, village: buildVillage, lake: buildLake, cliff: buildCliff, workshop: buildWorkshop, home: buildHome, torch: buildTorch, coop: buildCoop };
 let active = null, activeKey = null, running = true;
 const fader = document.getElementById('fader');
-function get(key) { if (!SC[key]) { SC[key] = builders[key](); SC[key].t0 = performance.now(); } return SC[key]; }
+function get(key) {
+  if (!SC[key]) {
+    SC[key] = builders[key](); SC[key].t0 = performance.now();
+    if (PH) SC[key].scene.traverse(o => { if (o.shadow && o.shadow.mapSize.x > 1024) o.shadow.mapSize.set(1024, 1024); });
+  }
+  return SC[key];
+}
 function activate(key) {
   activeKey = key; active = key ? get(key) : null;
   if (!active) return;
   renderPass.scene = active.scene; renderPass.camera = active.camera;
-  if (active.ao) {
+  if (active.ao && !PH) {
     if (!gtao) { gtao = new GTAOPass(active.scene, active.camera, innerWidth, innerHeight); gtao.blendIntensity = .85; composer.insertPass(gtao, 1); }
     gtao.scene = active.scene; gtao.camera = active.camera;
   }
-  if (gtao) gtao.enabled = !!(active.ao && HD);
+  if (gtao) gtao.enabled = !!(active.ao && HD && !PH);
   bloom.strength = active.bloom[0] * (HD ? 1 : .8); bloom.radius = active.bloom[1]; bloom.threshold = active.bloom[2];
   renderer.toneMappingExposure = active.exposure;
   if (active.controls) active.controls.enabled = true;
@@ -1440,7 +1448,8 @@ resize();
 window.LOF = {
   show, get,
   get activeKey() { return activeKey; },
-  setHD(v) { HD = v; renderer.shadowMap.enabled = v; resize(); if (active) bloom.strength = active.bloom[0] * (v ? 1 : .8); if (gtao) gtao.enabled = !!(active && active.ao && v); },
+  setHD(v) { HD = v; renderer.shadowMap.enabled = v; resize(); if (active) bloom.strength = active.bloom[0] * (v ? 1 : .8); if (gtao) gtao.enabled = !!(active && active.ao && v && !PH); },
+  warm(key) { if (!SC[key]) setTimeout(() => get(key), 0); },
   setRunning(v) { running = v; },
   project(v) { const c = SC.map.camera, p = v.clone().project(c); return { x: (p.x * .5 + .5) * innerWidth, y: (-p.y * .5 + .5) * innerHeight, vis: p.z < 1 }; },
   prebuild() { ['village', 'lake', 'cliff', 'workshop', 'home', 'torch', 'coop'].reduce((pr, k) => pr.then(() => new Promise(r => setTimeout(() => { get(k); r(); }, 60))), Promise.resolve()); }

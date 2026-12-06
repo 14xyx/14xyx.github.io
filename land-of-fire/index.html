@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0504">
+<script>(function(){var c=matchMedia('(pointer:coarse)').matches,m=Math.min(screen.width,screen.height);if(c&&m<=600)document.documentElement.classList.add('ph')})()</script>
 <title>Land of Fire · Journey</title>
 <link rel="stylesheet" href="./fonts/fonts.css">
 <style>
@@ -287,6 +292,77 @@ button:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
 </style>
 <aside id="notes" aria-label="Speaker notes"><h3 id="nTitle">SPEAKER NOTES</h3><p id="nText"></p></aside>
 
+<!-- ================= PHONE (iPhone landscape) ================= -->
+<style>
+html.ph{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+html.ph body{overscroll-behavior:none}
+html.ph #frame{left:0;top:0;transform-origin:0 0}
+html.ph .slide .rail,html.ph .slide .railbg,html.ph .slide .mm,html.ph .slide .tag,html.ph .slide .tagglow,html.ph .slide .pg,html.ph .slide .wm{display:none}
+html.ph .slide .bk.a{left:calc(var(--sal) + 14px);top:calc(var(--sat) + 30px)}
+html.ph .slide .bk.c{left:calc(var(--sal) + 14px);bottom:calc(var(--sab) + 20px)}
+/* stop pages: bigger type, same content */
+html.ph .cap{left:calc(var(--sal) + 64px);top:calc(var(--sat) + 64px);width:940px}
+html.ph .peb{font-size:30px;letter-spacing:7px}
+html.ph .orn{margin:2px 0 14px}
+html.ph .lead{font-size:35px;line-height:1.4;max-width:920px;margin:0 0 16px}
+html.ph .st{margin-bottom:12px}
+html.ph .stn{font-size:118px!important}html.ph .two .stn{font-size:100px!important}html.ph .st.sm .stn{font-size:92px!important}
+html.ph .stn small{font-size:54px}
+html.ph .stl{font-size:32px;margin-top:8px}html.ph .two .stl{font-size:28px}html.ph .st.sm .stl{font-size:28px}
+html.ph .two{gap:56px}
+html.ph .pc{font-size:28px;padding:8px 24px}
+html.ph .dots div{font-size:32px}html.ph .dots i{width:44px;height:44px}
+html.ph .hl{margin-top:14px;gap:6px}html.ph .hl div{font-size:33px;gap:16px}html.ph .hl i{width:14px;height:14px}
+html.ph .tip{max-width:940px;margin-top:16px;padding:12px 26px 12px 14px}
+html.ph .tip div{font-size:31px;line-height:1.35}html.ph .tip b{font-size:21px}html.ph .tip svg{width:48px;height:48px}
+html.ph .tiles{gap:12px;margin-bottom:14px}html.ph .tile{padding:8px 14px}html.ph .tile span{font-size:32px}
+/* cover */
+html.ph .cvl{left:calc(var(--sal) + 70px);top:calc(var(--sat) + 80px)}
+html.ph .cveb{font-size:28px;letter-spacing:6px}
+html.ph .cvs{font-size:42px}
+html.ph .pass{left:calc(var(--sal) + 70px);bottom:calc(var(--sab) + 120px);transform:scale(1.12);transform-origin:0 100%}
+html.ph .pstamp{left:calc(var(--sal) + 1060px);bottom:calc(var(--sab) + 266px)}
+html.ph .cvhint{left:calc(var(--sal) + 70px);bottom:calc(var(--sab) + 50px);font-size:28px}
+/* plan + closing */
+html.ph .plan{left:calc(var(--sal) + 60px);top:calc(var(--sat) + 36px);transform:scale(1.26);transform-origin:0 0}
+html.ph.narrow .plan{transform:scale(1.1);top:calc(var(--sat) + 70px)}
+html.ph .slide .fintxt{top:calc(var(--sat) + 60px)!important}
+html.ph .slide .fintxt .ft2{font-size:36px!important}
+html.ph .slide .fintxt .ft3{font-size:48px!important}
+html.ph .slide .srcl{font-size:26px!important;padding-bottom:calc(var(--sab) + 26px)!important;text-align:left!important;padding-left:calc(var(--sal) + 64px)!important}
+/* buttons on the stop pages (screen pixels) */
+html.ph .ibtn{min-height:36px;padding:5px 15px;font-size:13px}
+html.ph .close{top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 12px)}
+html.ph .navs{bottom:calc(env(safe-area-inset-bottom) + 8px);right:calc(env(safe-area-inset-right) + 12px)}
+html.ph #notes{display:none}
+/* route map */
+html.ph .mhead{left:calc(env(safe-area-inset-left) + 16px);top:calc(env(safe-area-inset-top) + 18px)}
+html.ph .eyebrow{font-size:9px;letter-spacing:3px}html.ph .eyebrow::before{width:16px;margin-right:6px}
+html.ph .mhead h1{font-size:23px;margin:4px 0 0}
+html.ph .chips,html.ph .legend,html.ph #notesBtn,html.ph #fsBtn{display:none}
+html.ph .mtools{top:calc(env(safe-area-inset-top) + 12px);right:calc(env(safe-area-inset-right) + 12px);gap:6px}
+html.ph .mbar{bottom:calc(env(safe-area-inset-bottom) + 8px);padding:4px 5px 4px 14px;gap:10px}
+html.ph .mbar .cap{display:none}
+html.ph .prog i{width:9px;height:9px;border-width:1.5px}html.ph .prog s{width:14px}
+html.ph .sl{padding:.8vh 2.6vh .8vh .8vh;gap:1.5vh}
+html.ph .sl b{width:5.6vh;height:5.6vh;font-size:2.8vh;border-width:1px}
+html.ph .sl em{font-size:2.85vh;letter-spacing:.5px}html.ph .sl small{font-size:1.95vh;letter-spacing:.5vh}
+html.ph #hud .hb{width:26px;height:26px}
+/* portrait: ask to turn the phone */
+#rot{display:none}
+@media (orientation:portrait){
+  html.ph #rot{display:grid;position:fixed;inset:0;z-index:80;place-items:center;text-align:center;padding:40px;background:radial-gradient(circle at 50% 45%,#3a1410,#0b0504 72%);color:var(--ink)}
+}
+#rot svg{display:block;margin:0 auto 26px;animation:rotp 2.4s ease-in-out infinite}
+@keyframes rotp{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+#rot b{display:block;font:900 28px/1.15 'Cinzel',serif;color:var(--g2);margin-bottom:10px}
+#rot span{font:500 13px 'Oswald',sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--soft)}
+</style>
+<div id="rot" aria-live="polite"><div>
+  <svg width="64" height="96" viewBox="0 0 64 96"><rect x="4" y="4" width="56" height="88" rx="10" fill="none" stroke="#f7d57a" stroke-width="4"/><rect x="24" y="12" width="16" height="4" rx="2" fill="#f7d57a"/><circle cx="32" cy="80" r="4" fill="#e3a72f"/></svg>
+  <b>Turn your phone sideways</b><span>Land of Fire plays in landscape</span>
+</div></div>
+
 <script type="importmap">
 {"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}
 </script>
@@ -345,7 +421,7 @@ function stars(n, seed) {
 }
 function chrome(i, wm, tag) {
   const rail = i >= 1 && i <= 7 ? `<div class="rail">${STOPS.map((s, k) => `<span class="${k === i - 1 ? 'on' : ''}">${s.short}</span>`).join('')}</div>` : '';
-  return `${stars(26, i)}<svg style="position:absolute;left:0;top:0" width="1920" height="18">${zigBand(1920, 18)}</svg><div class="horizon"></div>
+  return `${stars(26, i)}<svg style="position:absolute;left:0;top:0" width="3000" height="18">${zigBand(3000, 18)}</svg><div class="horizon"></div>
   <div class="wm">${wm}</div><div class="bk a"></div><div class="bk c"></div>
   <div class="side yi">${['ꆃ', 'ꎭ', 'ꆈ', 'ꌠ'].map(c => `<span>${c}</span>`).join('')}</div>${rail}
   ${i >= 1 && i <= 7 ? `<div class="pg">0${i} <small>— 07</small></div>` : ''}${tag ? `<div class="tagglow"></div><div class="tag gold in" style="--d:900">${tag}</div>` : ''}`;
@@ -394,7 +470,7 @@ function miniMap(i) {
 }
 function chromeT(i, tag) {
   const rail = `<div class="rail">${STOPS.map((s, k) => `<span class="${k === i - 1 ? 'on' : ''}">${s.short}</span>`).join('')}</div>`;
-  return `<div class="vig"></div><div class="railbg"></div><svg style="position:absolute;left:0;top:0" width="1920" height="18">${zigBand(1920, 18)}</svg>
+  return `<div class="vig"></div><div class="railbg"></div><svg style="position:absolute;left:0;top:0" width="3000" height="18">${zigBand(3000, 18)}</svg>
   <div class="bk a"></div><div class="bk c"></div>${rail}${miniMap(i)}
   <div class="pg">0${i} <small>— 07</small></div><div class="tag gold in" style="--d:900">${tag}</div>`;
 }
@@ -411,7 +487,7 @@ const tiles = (list, d) => `<div class="tiles">${list.map(([n, svg], k) => `<div
 
 const SLIDES = [];
 /* 0 · COVER (night sandbox of Liangshan) */
-SLIDES.push(`<div class="vig cv"></div><div class="cvtop"></div><svg style="position:absolute;left:0;top:0" width="1920" height="18">${zigBand(1920, 18)}</svg>
+SLIDES.push(`<div class="vig cv"></div><div class="cvtop"></div><svg style="position:absolute;left:0;top:0" width="3000" height="18">${zigBand(3000, 18)}</svg>
 <div class="bk a"></div><div class="bk c"></div>
 <div class="cvl">
   <div class="cveb in"><i></i>Integrated English<b>·</b>Tourism Project Proposal</div>
@@ -488,7 +564,7 @@ SLIDES.push(`${chromeT(7, 'Travel that gives back')}${plaque(7, 'Day 3', 'Good f
   ${tip('Buy crafts straight from the makers, and ask before you photograph people.')}`)}`);
 
 /* 8 · PLAN YOUR TRIP */
-SLIDES.push(`<div class="vig cv"></div><svg style="position:absolute;left:0;top:0" width="1920" height="18">${zigBand(1920, 18)}</svg>
+SLIDES.push(`<div class="vig cv"></div><svg style="position:absolute;left:0;top:0" width="3000" height="18">${zigBand(3000, 18)}</svg>
 <div class="bk a"></div><div class="bk c"></div>
 <div class="plan">
   <div class="peb in">Book the journey</div>
@@ -510,24 +586,42 @@ SLIDES.push(`<div class="vig cv"></div><svg style="position:absolute;left:0;top:
 </div>`);
 
 /* 9 · CLOSING (over the lit sandbox) */
-SLIDES.push(`<div class="vig fin"></div><svg style="position:absolute;left:0;top:0" width="1920" height="18">${zigBand(1920, 18)}</svg>
+SLIDES.push(`<div class="vig fin"></div><svg style="position:absolute;left:0;top:0" width="3000" height="18">${zigBand(3000, 18)}</svg>
 <div class="bk a"></div><div class="bk c"></div>
-<div style="position:absolute;left:0;right:0;top:90px;text-align:center">
+<div class="fintxt" style="position:absolute;left:0;right:0;top:90px;text-align:center">
   <div class="yi in" style="font-size:50px;color:var(--g);letter-spacing:14px">ꆃꎭ · ꆈꌠ</div>
-  <div class="in" style="--d:150;font:500 28px 'Oswald',sans-serif;letter-spacing:12px;color:var(--soft);margin-top:12px">THREE DAYS · SEVEN STOPS · ONE FIRE</div>
+  <div class="in ft2" style="--d:150;font:500 28px 'Oswald',sans-serif;letter-spacing:12px;color:var(--soft);margin-top:12px">THREE DAYS · SEVEN STOPS · ONE FIRE</div>
   <div class="gold in" style="--d:300;font:900 124px/1.04 'Cinzel',serif;margin-top:18px">Come and Light the Fire</div>
-  <div class="in" style="--d:550;font:600 40px 'Oswald',sans-serif;letter-spacing:8px;margin-top:22px">THANK YOU · QUESTIONS?</div>
+  <div class="in ft3" style="--d:550;font:600 40px 'Oswald',sans-serif;letter-spacing:8px;margin-top:22px">THANK YOU · QUESTIONS?</div>
 </div>
 <div class="fade" style="--d:1100;position:absolute;right:120px;bottom:190px;transform:rotate(-10deg);border:5px solid var(--r2);color:var(--r2);font:700 42px 'Oswald',sans-serif;letter-spacing:6px;padding:4px 22px;border-radius:10px;background:rgba(18,8,7,.7)">ARRIVED</div>
-<div class="fade" style="--d:1500;position:absolute;left:0;right:0;bottom:0;padding:26px 0 30px;background:linear-gradient(0deg,rgba(8,3,3,.82),rgba(8,3,3,.55) 60%,rgba(8,3,3,0));text-align:center;font-size:24px;color:rgba(247,213,122,.82);letter-spacing:1px">Sources: China Daily · CGTN · Xinhua · People’s Daily · Wikipedia (2016–2026) · 3D scenes built from public descriptions</div>`);
+<div class="fade srcl" style="--d:1500;position:absolute;left:0;right:0;bottom:0;padding:26px 0 30px;background:linear-gradient(0deg,rgba(8,3,3,.82),rgba(8,3,3,.55) 60%,rgba(8,3,3,0));text-align:center;font-size:24px;color:rgba(247,213,122,.82);letter-spacing:1px">Sources: China Daily · CGTN · Xinhua · People’s Daily · Wikipedia (2016–2026) · 3D scenes built from public descriptions</div>`);
 
 /* ---------- build slides ---------- */
 const STOP3D = { 0: 'map', 1: 'village', 2: 'lake', 3: 'cliff', 4: 'workshop', 5: 'home', 6: 'torch', 7: 'coop', 8: 'map', 9: 'map' };
 const frame = $('frame');
 SLIDES.forEach((h, i) => { const s = document.createElement('div'); s.className = 'slide' + (STOP3D[i] ? ' tr' : '') + ([1, 3, 4, 7].includes(i) ? ' day' : ''); s.innerHTML = h; s.setAttribute('aria-label', `Slide ${i + 1}`); frame.appendChild(s); });
 const slideEls = [...frame.children];
-function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); frame.style.transform = `translate(-50%,-50%) scale(${k})`; }
-addEventListener('resize', fit); fit();
+const PH = document.documentElement.classList.contains('ph');
+const saProbe = document.createElement('div');
+saProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+document.body.appendChild(saProbe);
+function fit() {
+  if (PH && innerWidth / innerHeight > 16 / 9) {
+    // phone landscape: fill the whole screen; height sets the scale, extra width goes to the 3D side
+    const cs = getComputedStyle(saProbe), sa = k => parseFloat(cs[k]) || 0;
+    const k = innerHeight / 1080;
+    frame.style.width = innerWidth / k + 'px'; document.documentElement.classList.toggle('narrow', innerWidth / k < 2150);
+    frame.style.transform = `scale(${k})`;
+    frame.style.setProperty('--sal', sa('paddingLeft') / k + 'px'); frame.style.setProperty('--sat', sa('paddingTop') / k + 'px'); frame.style.setProperty('--sab', sa('paddingBottom') / k + 'px');
+    return;
+  }
+  frame.style.width = ''; ['--sal', '--sat', '--sab'].forEach(v => frame.style.setProperty(v, '0px'));
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  frame.style.transform = PH ? `translate(${(innerWidth - 1920 * k) / 2}px,${(innerHeight - 1080 * k) / 2}px) scale(${k})` : `translate(-50%,-50%) scale(${k})`;
+}
+addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250)); fit();
+if (PH) { const h = frame.querySelector('.cvhint'); if (h) h.innerHTML = 'Tap to board <b>→</b>'; }
 function countUp(root) {
   root.querySelectorAll('[data-count]').forEach(el => {
     const end = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1600;
@@ -569,6 +663,7 @@ async function openSlide(i) {
   deck.classList.add('open'); hud.classList.add('off'); setNotes(); markHUD();
   clearTimeout(miniTimer); slideEls[i].classList.remove('mini');
   $('nextBtn').textContent = i === 9 ? 'The end' : 'Next →';
+  if (PH && ready && STOP3D[i + 1]) setTimeout(() => LOF.warm(STOP3D[i + 1]), 1800);
 }
 async function showMap(overview) {
   view = 'map'; if (!ready) return;
@@ -623,11 +718,15 @@ function toggleNotes() { $('notes').classList.toggle('open'); }
 $('notesBtn').addEventListener('click', toggleNotes);
 $('fsBtn').addEventListener('click', () => { const el = document.documentElement; (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).catch(() => { $('fsBtn').textContent = 'Use browser full screen'; }); });
 slideEls[0].addEventListener('click', () => next());
+{ let sx = 0, sy = 0, st = 0;
+  deck.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+  deck.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Date.now() - st < 700 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { dx < 0 ? next() : prev(); } }, { passive: true }); }
 
 /* ---------- 3D hookup ---------- */
 function fitTitles() {
   const c = document.createElement('canvas').getContext('2d');
-  document.querySelectorAll('.pt').forEach(el => { c.font = "900 80px Cinzel, serif"; const w = c.measureText(el.textContent).width; el.style.fontSize = (w > 690 ? Math.floor(80 * 690 / w) : 80) + 'px'; });
+  document.querySelectorAll('.pt').forEach(el => { const base = PH ? 92 : 80, max = PH ? 900 : 690; c.font = `900 ${base}px Cinzel, serif`; const w = c.measureText(el.textContent).width; el.style.fontSize = (w > max ? Math.floor(base * max / w) : base) + 'px'; });
 }
 fitTitles(); if (document.fonts) document.fonts.ready.then(fitTitles);
 function onReady() {
@@ -638,10 +737,11 @@ function onReady() {
     if (!sizes) sizes = labEls.map(b => [b.offsetWidth, b.offsetHeight]);
     const R = STOPS.map((s, i) => { const p = LOF.project(map.labelPos(i)); return { i, x: p.x, y0: p.y, y: p.y, vis: p.vis, w: sizes[i][0], h: sizes[i][1] }; });
     for (let it = 0; it < 4; it++) { R.sort((a, b) => a.y - b.y); for (let a = 0; a < R.length; a++) for (let b = a + 1; b < R.length; b++) { const A = R[a], B = R[b]; if (Math.abs(A.x - B.x) < (A.w + B.w) / 2 + 10 && B.y - A.y < A.h + 8) A.y = B.y - A.h - 8; } }
+    R.forEach(r => { r.y = Math.max(r.y, r.h + 20); });
     R.forEach(r => { const el = labEls[r.i]; el.classList.toggle('hide', !r.vis); el.style.setProperty('--lead', Math.max(0, r.y0 - r.y) + 'px'); el.style.transform = `translate(${r.x}px,${r.y}px) translate(-50%,-100%)`; });
   };
   setTimeout(() => { $('loading').classList.add('done'); if (view === 'slide' && !STOP3D[idx]) LOF.setRunning(false); }, 400);
-  setTimeout(() => LOF.prebuild(), 1500);
+  if (!PH) setTimeout(() => LOF.prebuild(), 1500);
 }
 if (window.LOF) onReady(); else document.addEventListener('lof-ready', onReady, { once: true });
 setTimeout(() => { if (!ready) $('loadMsg').textContent = 'STILL LOADING… CHECK THE INTERNET CONNECTION'; }, 12000);
