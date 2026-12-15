@@ -60,7 +60,7 @@ button:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
 .ibtn.hot{background:linear-gradient(180deg,#c3291f,#8e1912);border-color:var(--g2);box-shadow:0 6px 24px rgba(168,32,26,.45)}
 .ibtn[aria-pressed=true]{background:rgba(227,167,47,.25)}
 /* stop labels */
-#labels{position:absolute;inset:0}
+#labels{position:absolute;inset:0;transition:opacity .3s}#hud.off .pe{pointer-events:none}
 .sl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:999px;background:linear-gradient(180deg,rgba(40,14,10,.92),rgba(14,6,5,.92));border:1px solid rgba(247,213,122,.6);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 18px rgba(247,213,122,.08);transform:translate(-50%,-100%);white-space:nowrap;cursor:pointer;transition:background .25s,border-color .25s,box-shadow .25s}
 .sl::after{content:'';position:absolute;left:50%;bottom:calc(-9px - var(--lead,0px));width:2px;height:calc(9px + var(--lead,0px));margin-left:-1px;background:linear-gradient(var(--g2),rgba(247,213,122,.4))}
 .sl b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e04a3a,#8e1912);border:1.5px solid var(--g2);font:700 16px 'Oswald',sans-serif;color:var(--g2)}
@@ -411,7 +411,7 @@ const NOTES = [
   "So how do you actually go? Take the bullet train from Chengdu South to Xichang West: about three hours, from 149 yuan. Our suggested package is 2,680 yuan per person for three days and two nights — one night by the lake, one with a Yi family, a local guide all the way, the lacquer and script class, Torch Night and every meal. Ten percent of each ticket goes straight into the village fund. Groups are capped at twelve. And because the Torch Festival falls in late July or August, we recommend booking at least thirty days ahead.  [→]",
   "Three days, seven stops, one fire. We began with a train ticket, and we end with the whole route alight. A journey to Liangshan is not about watching a culture through a window. It is about sitting by the fire, climbing the ladder, painting the cup — and leaving something behind for the people who welcomed you. Come and light the fire with us. Thank you. We’d be happy to take your questions.  [last screen — no more key presses]"
 ];
-const MAP_NOTE = "Here is Liangshan, laid out like a sandbox. The golden road is our route: three days, seven stops, from Xichang in the valley, up into the mountains of Zhaojue, and south to Butuo. Every stop rests on three pillars — experience, heritage and community. Think of them as fuel, flame and warmth: what you do, what you learn, and who benefits when you leave. And look at how the journey begins. When the new Chengdu–Kunming railway opened in December 2022, it cut the trip from Chengdu to Xichang from eleven hours to under three. Liangshan is no longer an expedition. It is a weekend — and it starts with a bullet train arriving in under three hours.  [→ the train drives in, about 3 s]";
+const MAP_NOTE = "Here is Liangshan, laid out like a sandbox. The golden road is our route: three days, seven stops, from Xichang in the valley, up into the mountains of Zhaojue, and south to Butuo. Every stop rests on three pillars — experience, heritage and community. Think of them as fuel, flame and warmth: what you do, what you learn, and who benefits when you leave. And look at how the journey begins. When the new Chengdu–Kunming railway opened in December 2022, it cut the trip from Chengdu to Xichang from eleven hours to under three. Liangshan is no longer an expedition. It is a weekend — and it starts with a bullet train arriving in under three hours.  [→ the train drives in, about 5 s]";
 
 /* ---------- slide chrome ---------- */
 function stars(n, seed) {
@@ -652,9 +652,13 @@ function markHUD() {
 /* ---------- state ---------- */
 let view = 'slide', idx = 0, cur = 0, busy = false, ready = false, miniTimer = 0;
 const deck = $('deck'), hud = $('hud');
-let LOF, map;
+let LOF, map, switching=false;
 async function openSlide(i) {
+  if (switching || busy) return;
+  switching=true;
+  try {
   view = 'slide'; idx = i; if (i >= 1 && i <= 7) cur = i;
+  if(i===0)cur=0;
   const key = STOP3D[i];
   if (key && ready) { LOF.setRunning(true); await LOF.show(key); if (i === 9) map.finale(); if (i === 0) map.cover(true); if (i === 8) map.cover(true, .3, .25, 345); deck.classList.add('tr'); }
   else deck.classList.remove('tr');
@@ -663,10 +667,14 @@ async function openSlide(i) {
   deck.classList.add('open'); hud.classList.add('off'); setNotes(); markHUD();
   clearTimeout(miniTimer); slideEls[i].classList.remove('mini');
   $('nextBtn').textContent = i === 9 ? 'The end' : 'Next →';
-  if (PH && ready && STOP3D[i + 1]) setTimeout(() => LOF.warm(STOP3D[i + 1]), 1800);
+  if (ready && STOP3D[i + 1] && i>0) setTimeout(() => { if(view==='slide' && idx===i) LOF.warm(STOP3D[i+1]); }, 2400);
+  } finally { switching=false; }
 }
 async function showMap(overview) {
-  view = 'map'; if (!ready) return;
+  if(!ready || switching || busy)return;
+  switching=true;
+  try {
+  view='map';
   LOF.setRunning(true);
   deck.classList.remove('open');
   if (LOF.activeKey !== 'map') await LOF.show('map');
@@ -674,22 +682,24 @@ async function showMap(overview) {
   if (cur >= 1) map.setStop(cur - 1);
   if (overview) map.overview();
   hud.classList.remove('off'); setNotes(); markHUD();
+  } finally { switching=false; }
 }
 function travelTo(i, then) {
   busy = true; map.travel(i - 1, () => { busy = false; then && then(); });
 }
 async function goStop(i) {
-  if (busy || !ready) return;
+  if (busy || switching || !ready) return;
+  if(i===cur)return openSlide(i);
   if (view !== 'map') await showMap();
   travelTo(i, () => openSlide(i));
 }
 async function next() {
-  if (busy) return;
+  if (busy || switching || !ready) return;
   if (view === 'slide') {
     if (idx === 0) { cur = 0; return showMap(true); }
     if (idx === 9) return;
     if (idx >= 7) return openSlide(idx + 1);
-    busy = true; await showMap(); busy = false;
+    await showMap();
     return travelTo(idx + 1, () => openSlide(cur + 1 > 7 ? 8 : cur + 1));
   }
   const t = Math.max(1, cur + 1);
@@ -698,7 +708,7 @@ async function next() {
   travelTo(t, () => openSlide(t));
 }
 function prev() {
-  if (busy) return;
+  if (busy || switching || !ready) return;
   if (view === 'slide') { if (idx > 0) openSlide(idx - 1); return; }
   if (cur <= 1) return openSlide(0);
   travelTo(cur - 1, () => openSlide(cur - 1));
@@ -708,6 +718,7 @@ $('closeBtn').addEventListener('click', () => showMap()); $('toCover').addEventL
 $('overBtn').addEventListener('click', () => map && map.overview());
 $('hdBtn').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'HD' : 'Smooth'; LOF && LOF.setHD(on); });
 addEventListener('keydown', e => {
+  if(e.repeat)return;
   if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
   else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Escape' && view === 'slide') showMap();
@@ -734,20 +745,23 @@ function onReady() {
   if (view === 'slide') openSlide(idx); else LOF.show('map', true);
   let sizes = null; addEventListener('resize', () => sizes = null);
   LOF.onFrame = () => {
+    if(view!=='map')return;
+    labels.style.opacity=map.travelling?'0':'1';
+    if(map.travelling)return;
     if (!sizes) sizes = labEls.map(b => [b.offsetWidth, b.offsetHeight]);
     const R = STOPS.map((s, i) => { const p = LOF.project(map.labelPos(i)); return { i, x: p.x, y0: p.y, y: p.y, vis: p.vis, w: sizes[i][0], h: sizes[i][1] }; });
     for (let it = 0; it < 4; it++) { R.sort((a, b) => a.y - b.y); for (let a = 0; a < R.length; a++) for (let b = a + 1; b < R.length; b++) { const A = R[a], B = R[b]; if (Math.abs(A.x - B.x) < (A.w + B.w) / 2 + 10 && B.y - A.y < A.h + 8) A.y = B.y - A.h - 8; } }
-    R.forEach(r => { r.y = Math.max(r.y, r.h + 20); });
+    R.forEach(r => { r.y = Math.max(r.y,r.h+20); r.x=Math.max(r.w/2+8,Math.min(innerWidth-r.w/2-8,r.x)); });
     R.forEach(r => { const el = labEls[r.i]; el.classList.toggle('hide', !r.vis); el.style.setProperty('--lead', Math.max(0, r.y0 - r.y) + 'px'); el.style.transform = `translate(${r.x}px,${r.y}px) translate(-50%,-100%)`; });
   };
   setTimeout(() => { $('loading').classList.add('done'); if (view === 'slide' && !STOP3D[idx]) LOF.setRunning(false); }, 400);
-  if (!PH) setTimeout(() => LOF.prebuild(), 1500);
+  setTimeout(() => LOF.warm('village'), 1600);
 }
 if (window.LOF) onReady(); else document.addEventListener('lof-ready', onReady, { once: true });
 setTimeout(() => { if (!ready) $('loadMsg').textContent = 'STILL LOADING… CHECK THE INTERNET CONNECTION'; }, 12000);
 openSlide(0);
 }
 </script>
-<script type="module" src="scenes.js"></script>
+<script type="module" src="scenes.js?v=20261215b"></script>
 </body>
 </html>
