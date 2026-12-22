@@ -2,7 +2,7 @@
 
 在线试玩：https://14xyx.github.io/
 
-这里只放编译后的游戏文件，由 14xyx/XINGHUITU（私有仓库）的 v2/rebuild 分支 a862d2b 构建。非商业同人作品。
+这里只放编译后的游戏文件，由 14xyx/XINGHUITU（私有仓库）的 v2/rebuild 分支 e561777 构建。非商业同人作品。
 
 ## Land of Fire · 课程展示
 
